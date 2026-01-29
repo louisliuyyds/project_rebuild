@@ -1,0 +1,91 @@
+根据项目分析，我发现这是一个租车系统，使用Java 22 + Swing + PostgreSQL/Supabase开发。
+当前项目问题
+1. 硬编码依赖路径 - .classpath中jar包使用绝对路径（这导致只能在一台电脑运行）
+2. 敏感信息泄露 - 数据库密码硬编码在Supabaseverbindung.java:12-13
+3. 无构建工具 - 缺少Maven/Gradle配置
+4. 无版本控制 - 未初始化git
+5. 编译文件被追踪 - bin/目录包含.class文件
+6. IDE特定配置 - Eclipse的.project, .settings, .classpath
+7. 无文档 - 缺少README
+8. 无.gitignore
+需要确认的问题
+# Questions
+重构后打算使用哪个构建工具？
+Gradle
+数据库密码处理方式？
+两者都支持
+是否保留Eclipse项目配置？
+移除
+Supabase数据库是否需要迁移？
+保持当前
+Thinking: 完美！用户已经回答了问题：
+1. 构建工具：Gradle
+2. 数据库配置：环境变量 + 配置文件两者都支持
+3. IDE配置：移除Eclipse特定配置
+4. 数据库：保持当前的Supabase
+现在我可以制定详细的重构计划了。
+重构计划
+基于你的选择，以下是详细的重构方案：
+阶段1：项目结构重组
+1. 将FinaleVersionV2/内容移到项目根目录
+2. 删除不需要的Eclipse配置：
+   - .project, .classpath, .settings/
+   - bin/编译输出目录
+3. 创建标准的Maven/Gradle目录结构
+阶段2：构建工具配置
+1. 创建build.gradle配置文件
+2. 添加依赖管理：
+   - PostgreSQL驱动
+   - jbcrypt
+   - 确保Java版本兼容性
+3. 配置模块化项目（处理module-info.java）
+阶段3：敏感信息处理
+1. 创建config.properties.example模板文件
+2. 从代码中提取数据库配置到配置文件
+3. 支持环境变量覆盖配置
+4. 更新Supabaseverbindung.java读取配置
+阶段4：版本控制初始化
+1. 初始化git仓库
+2. 创建.gitignore：
+   - 忽略构建输出（build/, bin/）
+   - 忽略配置文件（config.properties）
+   - 忽略IDE配置（.eclipse/, .idea/, .vscode/）
+   - 忽略系统文件（*.class, .DS_Store）
+3. 提交初始代码
+阶段5：文档完善
+1. 创建README.md包含：
+   - 项目简介
+   - 技术栈
+   - 环境要求
+   - 配置步骤
+   - 运行说明
+2. 添加数据库schema说明（如果需要）
+阶段6：GitHub Actions CI（可选）
+1. 配置自动化构建
+2. 添加代码质量检查
+新项目结构示例
+project_rebuild/
+├── .github/
+│   └── workflows/
+│       └── ci.yml          # GitHub Actions
+├── .gitignore
+├── .gradle/
+├── build.gradle            # Gradle构建配置
+├── gradlew                 # Gradle wrapper
+├── gradlew.bat
+├── config.properties.example  # 配置模板
+├── README.md
+└── src/
+    ├── main/
+    │   ├── java/
+    │   │   ├── datenbank/
+    │   │   ├── service/
+    │   │   ├── ui/
+    │   │   ├── panel/
+    │   │   ├── adapter/
+    │   │   ├── defaults/
+    │   │   └── main/
+    │   └── resources/
+    │       └── config.properties    # 实际配置（不提交）
+    └── test/
+        └── java/

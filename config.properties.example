@@ -1,0 +1,9 @@
+# 数据库配置
+# 复制此文件为 config.properties 并填入实际值
+
+db.url=jdbc:postgresql://your-host:6543/postgres
+db.user=your-username
+db.password=your-password
+
+# 或者使用环境变量（优先级更高）
+# 环境变量：DB_URL, DB_USER, DB_PASSWORD
