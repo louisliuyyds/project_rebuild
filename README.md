@@ -1,60 +1,60 @@
-# 租车系统 (Car Rental System)
+# Mietwagen-System (Car Rental System)
 
-一个基于Java Swing和PostgreSQL的租车管理系统，支持用户登录、车辆预订、员工管理等功能。
+Ein auf Java Swing und PostgreSQL basierendes Mietwagen-Verwaltungssystem mit Unterstützung für Benutzeranmeldung, Fahrzeugreservierung, Mitarbeiterverwaltung und mehr.
 
-## 技术栈
+## Technologie-Stack
 
-- **Java 22** - 编程语言
-- **Gradle** - 构建工具
-- **Swing** - GUI框架
-- **PostgreSQL** - 数据库（使用Supabase）
-- **jbcrypt** - 密码加密
+- **Java 22** - Programmiersprache
+- **Gradle** - Build-Tool
+- **Swing** - GUI-Framework
+- **PostgreSQL** - Datenbank (unter Verwendung von Supabase)
+- **jbcrypt** - Passwortverschlüsselung
 
-## 项目结构
+## Projektstruktur
 
 ```
 project_rebuild/
 ├── src/
 │   ├── main/
 │   │   ├── java/
-│   │   │   ├── datenbank/     # 数据库访问层
-│   │   │   ├── service/       # 业务逻辑层
-│   │   │   ├── ui/            # 用户界面
-│   │   │   ├── panel/         # 面板组件
-│   │   │   ├── adapter/       # 适配器模式
-│   │   │   ├── defaults/      # 数据模型
-│   │   │   └── main/          # 主程序入口
+│   │   │   ├── datenbank/     # Datenbank-Zugriffsschicht
+│   │   │   ├── service/       # Geschäftslogik-Schicht
+│   │   │   ├── ui/            # Benutzeroberfläche
+│   │   │   ├── panel/         # Panel-Komponenten
+│   │   │   ├── adapter/       # Adapter-Muster
+│   │   │   ├── defaults/      # Datenmodelle
+│   │   │   └── main/          # Programmeinstieg
 │   │   └── resources/
-│   │       └── config.properties  # 数据库配置（需要创建）
+│   │       └── config.properties  # Datenbankkonfiguration (muss erstellt werden)
 ├── build.gradle
 ├── config.properties.example
 └── README.md
 ```
 
-## 环境要求
+## Systemanforderungen
 
-- JDK 22 或更高版本
+- JDK 22 oder höher
 - Gradle 8.0+
-- PostgreSQL数据库（或Supabase）
+- PostgreSQL-Datenbank (oder Supabase)
 
-## 配置步骤
+## Konfiguration
 
-### 1. 克隆项目
+### 1. Projekt klonen
 
 ```bash
 git clone <repository-url>
 cd project_rebuild
 ```
 
-### 2. 配置数据库
+### 2. Datenbank konfigurieren
 
-复制配置模板并填入实际数据库信息：
+Kopieren Sie die Konfigurationsvorlage und füllen Sie die tatsächlich Datenbankinformationen ein:
 
 ```bash
 cp config.properties.example config.properties
 ```
 
-编辑 `config.properties` 文件：
+Bearbeiten Sie die Datei `config.properties`:
 
 ```properties
 db.url=jdbc:postgresql://your-host:6543/postgres
@@ -62,7 +62,7 @@ db.user=your-username
 db.password=your-password
 ```
 
-**或者使用环境变量（推荐用于生产环境）：**
+**Oder verwenden Sie Umgebungsvariablen (empfohlen für Produktionsumgebungen):**
 
 ```bash
 export DB_URL=jdbc:postgresql://your-host:6543/postgres
@@ -70,118 +70,118 @@ export DB_USER=your-username
 export DB_PASSWORD=your-password
 ```
 
-环境变量优先级高于配置文件。
+Umgebungsvariablen haben Vorrang vor der Konfigurationsdatei.
 
-### 3. 安装依赖
+### 3. Abhängigkeiten installieren
 
 ```bash
 gradle build
 ```
 
-## 运行项目
+## Projekt ausführen
 
-### 使用Gradle命令行
+### Mit Gradle-Befehlszeile
 
 ```bash
 gradle run
 ```
 
-### 创建可执行JAR
+### Ausführbares JAR erstellen
 
 ```bash
 gradle jar
 java -jar build/libs/project_rebuild-1.0.0.jar
 ```
 
-## 功能特性
+## Funktionen
 
-- **用户认证**：基于BCrypt的密码加密登录系统
-- **双重界面**：
-  - 客户界面（KundenUI）：浏览和预订车辆
-  - 员工界面（MitarbeiterUI）：管理车辆和订单
-- **车辆管理**：查看可用车辆、查看详情
-- **预订系统**：创建和管理租车订单
-- **价格计算**：自动计算租赁价格（包含附加服务）
-- **会话管理**：安全的用户会话处理
+- **Benutzerauthentifizierung**: Ein auf BCrypt basierendes System für verschlüsselte Passwörter beim Login
+- **Doppeltes Interface**:
+  - Kundenschnittstelle (KundenUI): Durchsuchen und Reservieren von Fahrzeugen
+  - Mitarbeiterinterface (MitarbeiterUI): Verwaltung von Fahrzeugen und Bestellungen
+- **Fahrzeugverwaltung**: Anzeige verfügbarer Fahrzeuge und Details
+- **Buchungssystem**: Erstellen und Verwalten von Mietbestellungen
+- **Preisberechnung**: Automatische Berechnung der Mietpreise (inklusive Zusatzleistungen)
+- **Sitzungsverwaltung**: Sichere Benutzer-Sitzungsverwaltung
 
-## 开发说明
+## Entwicklung
 
-### 编译项目
+### Projekt kompilieren
 
 ```bash
 gradle build
 ```
 
-### 运行测试
+### Tests ausführen
 
 ```bash
 gradle test
 ```
 
-### 清理构建
+### Build bereinigen
 
 ```bash
 gradle clean
 ```
 
-### 代码规范
+### Code-Richtlinien
 
-- 使用适配器模式处理数据库访问
-- 服务层与数据访问层分离
-- 遵循Java模块化项目规范
+- Verwendung des Adapter-Musters für Datenbankzugriffe
+- Trennung von Service-Schicht und Datenbank-Zugriffsschicht
+- Einhaltung der Java-Modularprojekt-Spezifikationen
 
-## 数据库配置说明
+## Datenbankkonfiguration
 
-### Supabase配置
+### Supabase-Konfiguration
 
-如果使用Supabase：
-1. 在Supabase Dashboard获取连接信息
-2. 将连接字符串填入配置文件
-3. 确保PostgreSQL连接池已启用
+Wenn Supabase verwendet wird:
+1. Verbindungsinformationen im Supabase Dashboard abrufen
+2. Verbindungszeichenfolge in die Konfigurationsdatei eintragen
+3. Sicherstellen, dass der PostgreSQL-Verbindungspool aktiviert ist
 
-### 本地PostgreSQL
+### Lokale PostgreSQL
 
-如果使用本地PostgreSQL：
-1. 确保PostgreSQL服务正在运行
-2. 创建数据库（如果需要）
-3. 配置正确的连接信息
+Wenn eine lokale PostgreSQL-Datenbank verwendet wird:
+1. Sicherstellen, dass der PostgreSQL-Dienst läuft
+2. Datenbank erstellen (falls erforderlich)
+3. Korrekte Verbindungsinformationen konfigurieren
 
-## 安全说明
+## Sicherheitshinweise
 
-- ⚠️ **不要提交 `config.properties` 到版本控制系统**
-- 使用 `.gitignore` 忽略配置文件
-- 生产环境应使用环境变量配置敏感信息
-- 密码使用BCrypt加密存储
+- ⚠️ **`config.properties` nicht in das Versionskontrollsystem committen**
+- Verwenden Sie `.gitignore`, um die Konfigurationsdatei zu ignorieren
+- Verwenden Sie in Produktionsumgebungen Umgebungsvariablen für sensible Informationen
+- Passwörter werden mit BCrypt verschlüsselt gespeichert
 
-## 故障排除
+## Fehlerbehebung
 
-### 连接数据库失败
+### Datenbankverbindung fehlgeschlagen
 
-检查配置文件是否正确创建并填入正确的信息：
+Überprüfen Sie, ob die Konfigurationsdatei korrekt erstellt ist und die richtigen Informationen enthält:
 ```bash
-# 检查配置文件是否存在
+# Überprüfen, ob die Konfigurationsdatei existiert
 ls -la src/main/resources/config.properties
 ```
 
-### 找不到Java模块
+### Java-Modul nicht gefunden
 
-确保使用Gradle运行而不是直接用IDE运行：
+Stellen Sie sicher, dass Sie Gradle zum Ausführen verwenden und nicht die IDE:
 ```bash
 gradle run
 ```
 
-## 贡献指南
+## Beiträge
 
-1. Fork项目
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 开启Pull Request
+1. Forken Sie das Projekt
+2. Erstellen Sie einen Feature-Branch (`git checkout -b feature/AmazingFeature`)
+3. Committen Sie Ihre Änderungen (`git commit -m 'Add some AmazingFeature'`)
+4. Pushen Sie den Branch (`git push origin feature/AmazingFeature`)
+5. Öffnen Sie einen Pull Request
 
-## 许可证
+## Lizenz
 
-本项目用于教育目的。
+Dieses Projekt wird zu Bildungszwecken verwendet.
 
-## 联系方式
+## Kontakt
 
-如有问题，请创建Issue。
+Bei Fragen erstellen Sie bitte ein Issue.
